@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #F8F4ED;
+  --foreground: #221E18;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-feature-settings: "ss01", "cv11";
+}
+
+::selection {
+  background: #C9A876;
+  color: #FCFAF6;
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-sans text-[11px] uppercase tracking-editorial text-charcoal-mute;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-charcoal px-7 py-3.5 text-[13px] font-medium tracking-wide text-ivory-50 transition-all duration-500 hover:bg-charcoal-soft hover:shadow-[0_10px_30px_-12px_rgba(34,30,24,0.45)] active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-charcoal/25 px-7 py-3.5 text-[13px] font-medium tracking-wide text-charcoal transition-all duration-500 hover:border-charcoal hover:bg-charcoal hover:text-ivory-50;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-champagne px-6 py-3 text-[12px] font-medium tracking-[0.14em] uppercase text-ivory-50 transition-all duration-500 hover:bg-champagne-dark hover:shadow-[0_12px_30px_-14px_rgba(168,137,92,0.7)];
+  }
+
+  .hairline {
+    @apply h-px w-full bg-charcoal/10;
+  }
+
+  .grain {
+    background-image: radial-gradient(rgba(34, 30, 24, 0.05) 1px, transparent 1px);
+    background-size: 3px 3px;
+  }
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #F8F4ED; }
+::-webkit-scrollbar-thumb { background: #D6C9B5; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #C9A876; }
